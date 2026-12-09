@@ -72,7 +72,7 @@ make install
 | `python` | uv-managed interpreters and CLI tools |
 | `rust` | rustup toolchain and components |
 | `docker` | CLI plugins and the Colima VM |
-| `gcloud` | `kubectl` and the GKE auth plugin, as Google Cloud CLI components |
+| `gcloud` | `kubectl` and the GKE auth plugin, as Google Cloud CLI components, linked into `~/.local/bin` |
 | `services` | Optionally starts Postgres / Redis / MongoDB |
 | `macos-defaults` | Keyboard, Finder, Dock, screenshot and trackpad preferences |
 | `software-update` | Automatic checks, downloads, security responses, macOS and App Store updates |

@@ -381,7 +381,8 @@ colima_rosetta: true
 # Installed with `gcloud components install` after the gcloud-cli cask.
 # kubectl needs gke-gcloud-auth-plugin to sign in to a GKE cluster, and the
 # plugin only ships as a component, so kubectl comes from there too: do NOT
-# also add the `kubernetes-cli` formula.
+# also add the `kubernetes-cli` formula. Each one is linked into ~/.local/bin
+# under its own name, so list only components that install a binary of that name.
 gcloud_components:
   - gke-gcloud-auth-plugin
   - kubectl
