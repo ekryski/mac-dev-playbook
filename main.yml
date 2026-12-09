@@ -118,6 +118,11 @@
       when: configure_docker | bool
       tags: ["docker"]
 
+    - name: Google Cloud CLI components.
+      ansible.builtin.import_tasks: tasks/gcloud.yml
+      when: configure_gcloud | bool
+      tags: ["gcloud"]
+
     - name: Background services.
       ansible.builtin.import_tasks: tasks/services.yml
       when: configure_services | bool
@@ -163,6 +168,7 @@
           - >-
             Grant Screen Recording to DisplayLink Manager and Camo; Wireshark
             installs its capture helper on first launch.
+          - "Run `gcloud auth login` before the first `gcloud` or `kubectl` command."
           - "Run `wpantry scan` to check the security settings and everything installed."
           - "Little Snitch needs a manual approval in System Settings > Privacy & Security > Network Extensions."
           - "Some macOS preferences only take effect after a logout or restart."

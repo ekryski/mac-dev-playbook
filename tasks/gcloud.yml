@@ -1,0 +1,45 @@
+---
+# The gcloud-cli cask installs the SDK to {{ homebrew_prefix }}/share/google-cloud-sdk
+# and links only gcloud, bq and gsutil into homebrew_bin. kubectl and the GKE
+# auth plugin are gcloud components: the plugin is not in Homebrew at all, and
+# taking kubectl from the same place keeps it to one copy (so `kubernetes-cli`
+# is deliberately NOT a formula here). Components land in the SDK's own bin
+# directory, which the dotfiles .zprofile puts on PATH; the last task checks it.
+# check_mode: false because this only reads state.
+- name: Read the installed gcloud components.
+  ansible.builtin.command:
+    argv:
+      - "{{ homebrew_bin }}/gcloud"
+      - components
+      - list
+      - --only-local-state
+      - --format=value(id)
+  register: gcloud_components_installed
+  changed_when: false
+  check_mode: false
+
+# Runs on every pass, so a cask upgrade that drops a component gets it back.
+- name: Install the missing gcloud components.
+  ansible.builtin.command:
+    cmd: "{{ homebrew_bin }}/gcloud components install --quiet {{ gcloud_components_missing | join(' ') }}"
+  vars:
+    gcloud_components_missing: >-
+      {{ gcloud_components | difference(gcloud_components_installed.stdout_lines) }}
+  when: gcloud_components_missing | length > 0
+  changed_when: true
+
+- name: Check kubectl and the GKE auth plugin are on the login-shell PATH.
+  ansible.builtin.command:
+    cmd: zsh -lc 'command -v kubectl && command -v gke-gcloud-auth-plugin'
+  register: gcloud_kubectl_on_path
+  changed_when: false
+  failed_when: false
+
+- name: Fail if kubectl or the GKE auth plugin is not on PATH.
+  ansible.builtin.assert:
+    that: gcloud_kubectl_on_path.rc == 0
+    fail_msg: >-
+      kubectl and gke-gcloud-auth-plugin are installed but not on the
+      login-shell PATH. The dotfiles .zprofile must add
+      {{ homebrew_prefix }}/share/google-cloud-sdk/bin.
+    success_msg: "{{ gcloud_kubectl_on_path.stdout_lines | join(', ') }}"
