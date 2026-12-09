@@ -72,6 +72,7 @@ make install
 | `python` | uv-managed interpreters and CLI tools |
 | `rust` | rustup toolchain and components |
 | `docker` | CLI plugins and the Colima VM |
+| `gcloud` | `kubectl` and the GKE auth plugin, as Google Cloud CLI components, linked into `~/.local/bin` |
 | `services` | Optionally starts Postgres / Redis / MongoDB |
 | `macos-defaults` | Keyboard, Finder, Dock, screenshot and trackpad preferences |
 | `software-update` | Automatic checks, downloads, security responses, macOS and App Store updates |
@@ -133,6 +134,7 @@ vouch for it.
 | Python | uv — interpreters, venvs, and isolated CLI tools |
 | Rust | rustup with clippy, rustfmt, rust-analyzer |
 | Containers | docker CLI + compose + buildx, Colima (`vz` + Rosetta) |
+| Cloud | Google Cloud CLI, with `kubectl` and `gke-gcloud-auth-plugin` as its components; helm |
 | Databases | PostgreSQL 18, Redis, MongoDB Community, SQLite |
 | Editors | Cursor, vim, Obsidian |
 | Terminal | Ghostty + JetBrains Mono Nerd Font |
@@ -147,8 +149,8 @@ carry a commented block to switch back if a project demands it.
 Casks: Ghostty, Cursor, Obsidian, Brave, Google Chrome, Firefox, Slack, Discord,
 Telegram, Claude, Claude Code, Linear, 1Password, Spotify, Screen Studio,
 CapCut, Camo Studio, Transmission, Android Studio, DB Browser for SQLite,
-Wireshark, balenaEtcher, Google Drive, DisplayLink Manager, Little Snitch,
-NordVPN.
+Wireshark, balenaEtcher, Google Cloud CLI, Google Drive, DisplayLink Manager,
+Little Snitch, NordVPN.
 
 Mac App Store: TestFlight, Pages, Numbers, Keynote. Not Xcode: the App Store
 updates its one Xcode.app in place, so install the versions you build with side

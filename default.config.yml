@@ -20,6 +20,7 @@ configure_mise: true
 configure_python: true
 configure_rust: true
 configure_docker: true
+configure_gcloud: true
 configure_services: true
 configure_macos_defaults: true
 configure_software_update: true
@@ -159,6 +160,7 @@ homebrew_formulae:
   - mas                   # Mac App Store CLI
   - xcodes                # install specific Xcode versions side by side
   - aria2                 # parallel downloads; xcodes uses it for much faster Xcode installs
+  - helm                  # Kubernetes package manager; kubectl comes from gcloud (see gcloud_components)
 
   # --- media / docs ---
   - pandoc
@@ -246,6 +248,9 @@ homebrew_casks:
   - db-browser-for-sqlite
   - wireshark-app         # the GUI; installs the capture helper on first launch
   - balenaetcher          # write OS images to USB and SD cards
+  # Google Cloud CLI. kubectl and the GKE auth plugin are installed as its
+  # components (gcloud_components below), not from Homebrew.
+  - gcloud-cli
 
   # --- files & devices ---
   - google-drive
@@ -369,6 +374,18 @@ colima_disk_gb: 100
 # Silicon and required for Rosetta support.
 colima_vm_type: vz
 colima_rosetta: true
+
+# ---------------------------------------------------------------------------
+# Google Cloud (tasks/gcloud.yml)
+# ---------------------------------------------------------------------------
+# Installed with `gcloud components install` after the gcloud-cli cask.
+# kubectl needs gke-gcloud-auth-plugin to sign in to a GKE cluster, and the
+# plugin only ships as a component, so kubectl comes from there too: do NOT
+# also add the `kubernetes-cli` formula. Each one is linked into ~/.local/bin
+# under its own name, so list only components that install a binary of that name.
+gcloud_components:
+  - gke-gcloud-auth-plugin
+  - kubectl
 
 # ---------------------------------------------------------------------------
 # Background services (brew services)
